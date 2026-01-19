@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Anuu!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe0f0 0%, #ffcce6 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #5a2d45;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Heart Animation Intro */
+        .heart-intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(135deg, #ffe0f0 0%, #ffcce6 100%);
+        }
+
+        .heart-outline {
+            width: 180px;
+            height: 180px;
+            position: relative;
+        }
+
+        .heart-outline svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: #ff4d8d;
+            stroke-width: 8;
+            stroke-linecap: round;
+            animation: heartbeat 1.2s ease-in-out infinite;
+        }
+
+        .heart-filled {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+        }
+
+        .heart-filled svg {
+            width: 100%;
+            height: 100%;
+            fill: #ff4d8d;
+            stroke: none;
+            animation: heartbeat 1.2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            35% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            55% { transform: scale(1); }
+            65% { transform: scale(1.1); }
+            75% { transform: scale(1); }
+        }
+
+        .heart-fly-up {
+            animation: flyUpHeart 1.5s ease-out forwards;
+        }
+
+        @keyframes flyUpHeart {
+            0% { 
+                transform: translateY(0) scale(1); 
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(-100vh) scale(0.3); 
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .main-container {
+            display: none;
+            width: 90%;
+            max-width: 1200px;
+            min-height: 80vh;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: fadeIn 1s ease-out 0.5s forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .page-content {
+            display: flex;
+            flex-wrap: wrap;
+            min-height: 100%;
+        }
+
+        /* Left Side - Images Only */
+        .left-side {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .images-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .cat-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            border: 8px solid white;
+        }
+
+        .cake-img {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+        }
+
+        /* Right Side - Single Wish Text */
+        .right-side {
+            flex: 1;
+            min-width: 300px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(255, 230, 240, 0.8) 0%, rgba(255, 215, 235, 0.8) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wish-container {
+            text-align: center;
+            transform: translateY(100px);
+            opacity: 0;
+            animation: slideUpWish 2s ease-out 0.8s forwards;
+        }
+
+        .wish-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff4d8d;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .wish-text {
+            font-size: 1.8rem;
+            color: #5a2d45;
+            line-height: 1.6;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .heart-icon {
+            color: #ff4d8d;
+            animation: pulse 2s infinite;
+            display: inline-block;
+            margin: 0 5px;
+        }
+
+        @keyframes slideUpWish {
+            0% { 
+                transform: translateY(100px); 
+                opacity: 0;
+            }
+            100% { 
+                transform: translateY(0); 
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Confetti */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            opacity: 0.7;
+            top: -20px;
+        }
+
+        /* Progress Bar for Heart */
+        .heart-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .progress-circle {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            position: absolute;
+            background: conic-gradient(#ff4d8d 0%, transparent 0%);
+            mask: radial-gradient(transparent 70%, #000 71%);
+            animation: fillHeart 4s linear forwards;
+        }
+
+        @keyframes fillHeart {
+            0% { background: conic-gradient(#ff4d8d 0%, transparent 0%); }
+            100% { background: conic-gradient(#ff4d8d 100%, transparent 0%); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .page-content {
+                flex-direction: column;
+            }
+            
+            .left-side, .right-side {
+                padding: 20px;
+                min-height: 50vh;
+            }
+            
+            .cat-img {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .wish-title {
+                font-size: 2.8rem;
+            }
+            
+            .wish-text {
+                font-size: 1.5rem;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cat-img {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .wish-title {
+                font-size: 2.2rem;
+            }
+            
+            .wish-text {
+                font-size: 1.3rem;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Heart Animation Intro -->
+    <div class="heart-intro" id="heartIntro">
+        <div class="heart-progress">
+            <div class="progress-circle"></div>
+        </div>
+        <div class="heart-outline">
+            <svg viewBox="0 0 32 29.6">
+                <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+                c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+            </svg>
+        </div>
+        <div class="heart-filled" id="heartFilled">
+            <svg viewBox="0 0 32 29.6">
+                <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+                c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container" id="mainContainer">
+        <div class="page-content">
+            <!-- Left Side - Images Only -->
+            <div class="left-side">
+                <div class="images-container">
+                    <!-- Anam ki image -->
+                    <img src="IMG_20260120_020132.jpg" alt="Anam" class="cat-img">
+                    
+                   
+            </div>
+
+            <!-- Right Side - Single Wish -->
+            <div class="right-side">
+                <div class="wish-container">
+                    <h1 class="wish-title">Happy Birthday Anuu! 🎂</h1>
+                    <div class="wish-text">
+                       Happy Birthday Anuu!
+May Allah always keep you happy and fulfill all your wishes.
+May Allah grant all your rightful desires and bless us to always be together.
+May Allah make me worthy so I can celebrate every moment with you in the best way.
+May Allah always keep you joyful, give you a long life filled with happiness, and bless you every year.
+Ameen.
+                        <i class="fas fa-heart heart-icon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <script>
+        // DOM Elements
+        const heartIntro = document.getElementById('heartIntro');
+        const heartFilled = document.getElementById('heartFilled');
+        const mainContainer = document.getElementById('mainContainer');
+        const confettiContainer = document.getElementById('confettiContainer');
+        
+        // Confetti colors
+        const confettiColors = ['#ff3385', '#ff66a3', '#ff99c2', '#ffcc00', '#4dc3ff'];
+
+        // Heart Animation Sequence
+        setTimeout(() => {
+            // Step 1: Heart pulses (already happening via CSS)
+            // Step 2: Gradually fill the heart
+            setTimeout(() => {
+                heartFilled.style.opacity = '0.25';
+            }, 1000);
+            
+            setTimeout(() => {
+                heartFilled.style.opacity = '0.5';
+            }, 2000);
+            
+            setTimeout(() => {
+                heartFilled.style.opacity = '0.75';
+            }, 3000);
+            
+            setTimeout(() => {
+                heartFilled.style.opacity = '1';
+                
+                // Step 3: Heart flies up and fades out
+                setTimeout(() => {
+                    heartIntro.classList.add('heart-fly-up');
+                    
+                    // Step 4: Show main content after heart flies away
+                    setTimeout(() => {
+                        heartIntro.style.display = 'none';
+                        mainContainer.style.display = 'block';
+                        
+                        // Create confetti
+                        createConfetti();
+                    }, 1500);
+                }, 500);
+            }, 4000);
+        }, 500);
+
+        // Create confetti
+        function createConfetti() {
+            // Clear existing
+            confettiContainer.innerHTML = '';
+            
+            // Create 80 confetti pieces
+            for (let i = 0; i < 80; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                // Random properties
+                const color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                const size = Math.random() * 10 + 8;
+                const left = Math.random() * 100;
+                const animationDuration = Math.random() * 6 + 4;
+                const animationDelay = Math.random() * 3;
+                const shape = Math.random() > 0.5 ? 'circle' : 'square';
+                
+                // Apply styles
+                confetti.style.backgroundColor = color;
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                confetti.style.left = `${left}vw`;
+                confetti.style.borderRadius = shape === 'circle' ? '50%' : '2px';
+                confetti.style.animation = `confettiFall ${animationDuration}s linear ${animationDelay}s infinite`;
+                
+                confettiContainer.appendChild(confetti);
+            }
+            
+            // Add falling animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes confettiFall {
+                    0% {
+                        transform: translateY(-20px) rotate(0deg);
+                        opacity: 0.8;
+                    }
+                    100% {
+                        transform: translateY(100vh) rotate(360deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Responsive adjustments
+        window.addEventListener('resize', () => {
+            createConfetti();
+        });
+    </script>
+</body>
+</html>
